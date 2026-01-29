@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Étudiants du Cours</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">UniManager - Formateur</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/formateur/dashboard}">Tableau de bord</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/formateur/cours}">Mes Cours</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/formateur/cours}">Mes Cours</a></li>
+                <li class="breadcrumb-item active" th:text="${cours.titre}">Course</li>
+            </ol>
+        </nav>
+
+        <h2>Étudiants - <span th:text="${cours.titre}"></span></h2>
+
+        <div class="card">
+            <div class="card-body">
+                <div th:if="${etudiants.isEmpty()}" class="alert alert-info">Aucun étudiant inscrit.</div>
+                <table th:unless="${etudiants.isEmpty()}" class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Matricule</th>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th>Email</th>
+                            <th>Note</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="etudiant : ${etudiants}">
+                            <td th:text="${etudiant.matricule}">M001</td>
+                            <td th:text="${etudiant.nom}">Nom</td>
+                            <td th:text="${etudiant.prenom}">Prénom</td>
+                            <td th:text="${etudiant.email}">email@example.com</td>
+                            <td>
+                                <span th:if="${grades.containsKey(etudiant.id)}" th:text="${grades.get(etudiant.id)}"
+                                    class="badge bg-primary"></span>
+                                <span th:unless="${grades.containsKey(etudiant.id)}" class="text-muted">-</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

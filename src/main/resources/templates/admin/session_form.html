@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${isEdit} ? 'Modifier Session' : 'Nouvelle Session'">Session Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/styles.css}" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">UniManager</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/etudiants}">Etudiants</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/formateurs}">Formateurs</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/cours}">Cours</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/inscriptions}">Inscriptions</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/notes}">Notes</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/sessions}">Sessions</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/groupes}">Groupes</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/seances}">Planning</a></li>
+                </ul>
+                <form method="post" th:action="@{/logout}" class="d-flex">
+                    <button class="btn btn-outline-light btn-sm" type="submit">Déconnexion</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    <div class="container mt-5">
+        <div class="form-container">
+            <h2 class="text-center mb-4" th:text="${isEdit} ? 'Modifier Session' : 'Nouvelle Session'">Session Form</h2>
+
+            <form th:action="${isEdit} ? @{/admin/sessions/update/{id}(id=${sessionPedago.id})} : @{/admin/sessions}"
+                method="post" th:object="${sessionPedago}">
+
+                <div class="mb-3">
+                    <label class="form-label">Code *</label>
+                    <input type="text" class="form-control" th:field="*{code}" required placeholder="ex: 2026-S1">
+                    <small class="text-muted">Format recommandé: YYYY-SN (ex: 2026-S1, 2026-S2)</small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Nom *</label>
+                    <input type="text" class="form-control" th:field="*{nom}" required
+                        placeholder="ex: Semestre 1 - 2026/2027">
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Date Début *</label>
+                        <input type="date" class="form-control" th:field="*{dateDebut}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Date Fin *</label>
+                        <input type="date" class="form-control" th:field="*{dateFin}" required>
+                    </div>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" th:field="*{active}" id="activeCheck">
+                    <label class="form-check-label" for="activeCheck">
+                        Activer cette session (désactivera les autres)
+                    </label>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                    <a th:href="@{/admin/sessions}" class="btn btn-light">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gérer les Étudiants</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/styles.css}" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">UniManager</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/etudiants}">Etudiants</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/formateurs}">Formateurs</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/cours}">Cours</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/inscriptions}">Inscriptions</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/notes}">Notes</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/sessions}">Sessions</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/groupes}">Groupes</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/seances}">Planning</a></li>
+                </ul>
+                <form method="post" th:action="@{/logout}" class="d-flex">
+                    <button class="btn btn-outline-light btn-sm" type="submit">Déconnexion</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/admin/groupes}">Groupes</a></li>
+                <li class="breadcrumb-item active" th:text="${groupe.nom}">Groupe</li>
+            </ol>
+        </nav>
+
+        <h2>Gérer les Étudiants - <span th:text="${groupe.nom}"></span></h2>
+        <p class="text-muted">
+            Capacité: <span th:text="${groupe.capacite}"></span> |
+            Inscrits: <strong th:text="${etudiantsInGroupe.size()}"></strong>
+        </p>
+
+        <div class="row mt-4">
+            <!-- Students in group -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Étudiants dans le groupe</h5>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${etudiantsInGroupe.isEmpty()}" class="alert alert-info">
+                            Aucun étudiant dans ce groupe
+                        </div>
+                        <ul class="list-group" th:unless="${etudiantsInGroupe.isEmpty()}">
+                            <li th:each="etudiant : ${etudiantsInGroupe}"
+                                class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong th:text="${etudiant.prenom + ' ' + etudiant.nom}"></strong>
+                                    <br>
+                                    <small class="text-muted" th:text="${etudiant.matricule}"></small>
+                                </div>
+                                <form th:action="@{/admin/groupes/{id}/remove-student(id=${groupe.id})}" method="post"
+                                    style="display:inline;">
+                                    <input type="hidden" name="etudiantId" th:value="${etudiant.id}" />
+                                    <button type="submit" class="btn btn-sm btn-danger"
+                                        onclick="return confirm('Retirer cet étudiant?')">
+                                        Retirer
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Available students -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Ajouter un Étudiant</h5>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${availableEtudiants.isEmpty()}" class="alert alert-warning">
+                            Tous les étudiants sont déjà dans ce groupe
+                        </div>
+                        <form th:unless="${availableEtudiants.isEmpty()}"
+                            th:action="@{/admin/groupes/{id}/add-student(id=${groupe.id})}" method="post">
+                            <div class="mb-3">
+                                <label class="form-label">Sélectionner un étudiant</label>
+                                <select name="etudiantId" class="form-select" required>
+                                    <option value="">-- Choisir --</option>
+                                    <option th:each="etudiant : ${availableEtudiants}" th:value="${etudiant.id}"
+                                        th:text="${etudiant.matricule + ' - ' + etudiant.prenom + ' ' + etudiant.nom}">
+                                    </option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">Ajouter au Groupe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a th:href="@{/admin/groupes}" class="btn btn-secondary">Retour à la liste</a>
+        </div>
+    </div>
+</body>
+
+</html>

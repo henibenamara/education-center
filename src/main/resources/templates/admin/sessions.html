@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des Sessions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/styles.css}" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">UniManager</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/etudiants}">Etudiants</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/formateurs}">Formateurs</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/cours}">Cours</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/inscriptions}">Inscriptions</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/notes}">Notes</a></li>
+                    <li class="nav-item"><a class="nav-link active" th:href="@{/admin/sessions}">Sessions</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/groupes}">Groupes</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/seances}">Planning</a></li>
+                </ul>
+                <form method="post" th:action="@{/logout}" class="d-flex">
+                    <button class="btn btn-outline-light btn-sm" type="submit">Déconnexion</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Sessions Pédagogiques</h2>
+            <a th:href="@{/admin/sessions/new}" class="btn btn-primary">Nouvelle Session</a>
+        </div>
+
+        <div class="table-container">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Nom</th>
+                        <th>Date Début</th>
+                        <th>Date Fin</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="s : ${sessions}">
+                        <td th:text="${s.code}"></td>
+                        <td th:text="${s.nom}"></td>
+                        <td th:text="${s.dateDebut}"></td>
+                        <td th:text="${s.dateFin}"></td>
+                        <td>
+                            <span th:if="${s.active}" class="badge bg-success">Active</span>
+                            <span th:unless="${s.active}" class="badge bg-secondary">Inactive</span>
+                        </td>
+                        <td>
+                            <a th:href="@{/admin/sessions/edit/{id}(id=${s.id})}"
+                                class="btn btn-sm btn-warning">Modifier</a>
+                            <form th:unless="${s.active}" th:action="@{/admin/sessions/activate/{id}(id=${s.id})}"
+                                method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-success">Activer</button>
+                            </form>
+                            <a th:unless="${s.active}" th:href="@{/admin/sessions/delete/{id}(id=${s.id})}"
+                                class="btn btn-sm btn-danger" onclick="return confirm('Êtes-vous sûr?')">Supprimer</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

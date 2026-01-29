@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des Notes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">UniManager - Formateur</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/formateur/dashboard}">Tableau de bord</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/formateur/cours}">Mes Cours</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h2>Gestion des Notes - <span th:text="${cours.titre}"></span></h2>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h5>Ajouter une Note</h5>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/formateur/notes}" method="post">
+                            <input type="hidden" name="coursCode" th:value="${cours.code}" />
+                            <div class="mb-3">
+                                <label class="form-label">Étudiant</label>
+                                <select class="form-select" name="etudiantId" required>
+                                    <option th:each="etudiant : ${etudiants}" th:value="${etudiant.id}"
+                                        th:text="${etudiant.prenom + ' ' + etudiant.nom}"></option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Cours</label>
+                                <input type="text" class="form-control" th:value="${cours.titre}" disabled />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Note (sur 20)</label>
+                                <input type="number" step="0.5" min="0" max="20" class="form-control" name="valeur"
+                                    required />
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">Enregistrer</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Notes Enregistrées</h5>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${notes.isEmpty()}" class="alert alert-info">Aucune note enregistrée.</div>
+                        <table th:unless="${notes.isEmpty()}" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Étudiant</th>
+                                    <th>Note</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="note : ${notes}">
+                                    <td th:text="${note.etudiant.prenom + ' ' + note.etudiant.nom}">Student</td>
+                                    <td><strong th:text="${note.valeur}">0</strong> / 20</td>
+                                    <td>
+                                        <span th:if="${note.valeur >= 10}" class="badge bg-success">Réussi</span>
+                                        <span th:unless="${note.valeur >= 10}" class="badge bg-danger">Échoué</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Espace Formateur</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">UniManager - Formateur</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" th:href="@{/formateur/dashboard}">Tableau de bord</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/formateur/cours}">Mes Cours</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/formateur/emploi-du-temps}">Mon Planning</a>
+                    </li>
+                </ul>
+                <form method="post" th:action="@{/logout}" class="d-flex">
+                    <button class="btn btn-outline-light" type="submit">Déconnexion</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="text-center mb-5">
+            <h1>Bienvenue, <span th:text="${formateur.nom}"></span>!</h1>
+            <p class="text-muted">Spécialité: <span th:text="${formateur.specialite}"></span></p>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-6">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Cours Enseignés</h5>
+                        <h2 class="text-success" th:text="${nombreCours}">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Étudiants</h5>
+                        <h2 class="text-info" th:text="${totalEtudiants}">0</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h4>Mes Cours</h4>
+            </div>
+            <div class="card-body">
+                <div th:if="${mesCours.isEmpty()}">
+                    <p class="text-muted">Aucun cours assigné pour le moment.</p>
+                </div>
+                <div th:unless="${mesCours.isEmpty()}">
+                    <div class="list-group">
+                        <div th:each="cours : ${mesCours}" class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1" th:text="${cours.titre}">Course Title</h5>
+                                <div>
+                                    <a th:href="@{'/formateur/cours/' + ${cours.code} + '/students'}"
+                                        class="btn btn-sm btn-outline-primary me-2">Étudiants</a>
+                                    <a th:href="@{'/formateur/cours/' + ${cours.code} + '/notes'}"
+                                        class="btn btn-sm btn-outline-success me-2">Notes</a>
+                                    <a th:href="@{'/formateur/cours/' + ${cours.code} + '/statistiques'}"
+                                        class="btn btn-sm btn-outline-info">Statistiques</a>
+                                </div>
+                            </div>
+                            <p class="mb-1" th:text="${cours.description}">Description</p>
+                            <small class="text-muted" th:text="${cours.code}">CODE</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
